@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SDGs Student Competition</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f7fb;
+        --card: #ffffff;
+        --text: #1f2a37;
+        --accent: #2075f0;
+        --accent-dark: #1353ac;
+        --muted: #5b6470;
+        font-family: "Inter", "Segoe UI", system-ui, -apple-system,
+          BlinkMacSystemFont, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      header {
+        background: radial-gradient(circle at top left, #6bd1ff, #2075f0);
+        color: white;
+        padding: 4rem 1.5rem 3rem;
+        text-align: center;
+      }
+
+      header h1 {
+        margin: 0 0 1rem;
+        font-size: clamp(2rem, 4vw, 3.25rem);
+      }
+
+      header p {
+        margin: 0 auto;
+        max-width: 640px;
+        font-size: clamp(1rem, 2.2vw, 1.25rem);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.85rem 1.8rem;
+        margin-top: 1.5rem;
+        background: white;
+        color: var(--accent);
+        border-radius: 999px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      main {
+        max-width: 1100px;
+        margin: -2rem auto 3rem;
+        padding: 0 1.5rem;
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: 20px;
+        padding: clamp(1.25rem, 3vw, 2rem);
+        box-shadow: 0 20px 40px rgba(31, 42, 55, 0.08);
+        margin-bottom: 2rem;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .step {
+        border: 1px solid rgba(32, 117, 240, 0.15);
+        border-radius: 18px;
+        padding: 1.5rem;
+        background: linear-gradient(
+          135deg,
+          rgba(32, 117, 240, 0.05),
+          rgba(32, 117, 240, 0)
+        );
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .step-number {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: var(--accent);
+        color: white;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0.25rem;
+      }
+
+      h2 {
+        margin-top: 0;
+        font-size: clamp(1.35rem, 3vw, 1.9rem);
+      }
+
+      ul {
+        padding-left: 1.2rem;
+        margin: 0.25rem 0 0;
+        color: var(--muted);
+      }
+
+      .highlight {
+        border-left: 4px solid var(--accent);
+        padding-left: 1rem;
+        margin: 1rem 0 0;
+        color: var(--muted);
+      }
+
+      .cta {
+        text-align: center;
+        padding: 2.5rem 1.5rem;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #2075f0, #5fc4ff);
+        color: white;
+      }
+
+      .cta h2 {
+        color: inherit;
+        margin-bottom: 0.5rem;
+      }
+
+      .cta p {
+        margin: 0 auto 1.5rem;
+        max-width: 540px;
+      }
+
+      form {
+        display: grid;
+        gap: 1rem;
+        max-width: 540px;
+        margin: 0 auto;
+        text-align: left;
+      }
+
+      label {
+        font-weight: 600;
+      }
+
+      input,
+      textarea,
+      select {
+        width: 100%;
+        border: none;
+        border-radius: 12px;
+        padding: 0.9rem;
+        font-size: 1rem;
+        background: rgba(255, 255, 255, 0.15);
+        color: white;
+        backdrop-filter: blur(6px);
+      }
+
+      input::placeholder,
+      textarea::placeholder,
+      select {
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      button {
+        border: none;
+        border-radius: 999px;
+        padding: 0.9rem 1.8rem;
+        font-size: 1rem;
+        font-weight: 600;
+        background: white;
+        color: var(--accent);
+        cursor: pointer;
+        transition: opacity 0.15s ease, transform 0.2s ease;
+      }
+
+      button:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+      }
+
+      footer {
+        text-align: center;
+        padding: 2rem 1.5rem 3rem;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      @media (max-width: 600px) {
+        header {
+          padding: 3rem 1rem 2.5rem;
+        }
+
+        .steps {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>SDGs Student Innovation Competition</h1>
+      <p>
+        Choose a Sustainable Development Goal, learn from global changemakers,
+        localize the idea for Hong Kong or your school, and submit a standout
+        proposal for a greener, fairer future.
+      </p>
+      <a class="btn" href="#apply">Join the Competition</a>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>How the SDGs Competition Works</h2>
+        <div class="steps">
+          <article class="step">
+            <div class="step-number">1</div>
+            <h3>Choose an SDG topic</h3>
+            <p>
+              Select one SDG—such as Quality Education, Climate Action, Clean
+              Water, Zero Hunger, or Sustainable Cities.
+            </p>
+          </article>
+
+          <article class="step">
+            <div class="step-number">2</div>
+            <h3>Research a global case</h3>
+            <p>Find a real-world success story from another country or city.</p>
+            <ul>
+              <li>What problem was addressed?</li>
+              <li>What actions were taken?</li>
+              <li>What results were achieved?</li>
+            </ul>
+          </article>
+
+          <article class="step">
+            <div class="step-number">3</div>
+            <h3>Analyze the case</h3>
+            <p>Explain what made the project meaningful.</p>
+            <ul>
+              <li>What can we learn?</li>
+              <li>What challenges arose?</li>
+            </ul>
+          </article>
+
+          <article class="step">
+            <div class="step-number">4</div>
+            <h3>Localize the idea</h3>
+            <p>Design how the idea can work in Hong Kong or your school.</p>
+            <ul>
+              <li>What can be copied directly?</li>
+              <li>What needs adapting?</li>
+              <li>Who are your collaborators?</li>
+            </ul>
+          </article>
+
+          <article class="step">
+            <div class="step-number">5</div>
+            <h3>Create a proposal</h3>
+            <p>Prepare a clear plan that covers:</p>
+            <ul>
+              <li>Your global case study</li>
+              <li>Key insights</li>
+              <li>Localized plan</li>
+              <li>Expected impact</li>
+            </ul>
+          </article>
+
+          <article class="step">
+            <div class="step-number">6</div>
+            <h3>Submit for judging</h3>
+            <p>Share your report, video, or slides. Judges assess:</p>
+            <ul>
+              <li>Research depth</li>
+              <li>Creativity</li>
+              <li>Localization feasibility</li>
+              <li>Community impact</li>
+            </ul>
+          </article>
+
+          <article class="step">
+            <div class="step-number">7</div>
+            <h3>Recognition & next steps</h3>
+            <p>
+              Outstanding teams receive certificates, showcase opportunities, or
+              support to implement their ideas on campus.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card highlight">
+        <h2>Why Participate?</h2>
+        <p>
+          Develop research, collaboration, and design-thinking skills while
+          tackling real sustainability challenges. Your ideas can inspire
+          positive change across Hong Kong communities and schools.
+        </p>
+      </section>
+
+      <section id="apply" class="cta">
+        <h2>Ready to Make an Impact?</h2>
+        <p>
+          Fill out the form below to register your team. We’ll send you
+          submission guidelines, deadlines, and judging criteria.
+        </p>
+        <form>
+          <label for="team">Team / School Name</label>
+          <input
+            type="text"
+            id="team"
+            name="team"
+            placeholder="e.g., Green Innovators, HKIS"
+            required
+          />
+
+          <label for="contact">Contact Email</label>
+          <input
+            type="email"
+            id="contact"
+            name="contact"
+            placeholder="you@email.com"
+            required
+          />
+
+          <label for="sdg">Chosen SDG</label>
+          <select id="sdg" name="sdg" required>
+            <option value="">Select one SDG</option>
+            <option>Quality Education</option>
+            <option>Climate Action</option>
+            <option>Clean Water & Sanitation</option>
+            <option>Zero Hunger</option>
+            <option>Sustainable Cities & Communities</option>
+            <option>Affordable & Clean Energy</option>
+            <option>Good Health & Well-being</option>
+            <option>Other SDG</option>
+          </select>
+
+          <label for="idea">Brief Idea</label>
+          <textarea
+            id="idea"
+            name="idea"
+            placeholder="Share your initial thoughts or questions..."
+          ></textarea>
+
+          <button type="submit">Submit Registration</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      © 2025 SDGs Student Innovation Competition · Organized by the
+      Sustainability Council
+    </footer>
+  </body>
+</html>
